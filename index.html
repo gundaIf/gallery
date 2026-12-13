@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Exhibit ✝︎ Deen David</title>
+<title>Exhibit · Deen’s Plot</title>
 <meta name="description" content="Playing around with GenAI art tools.">
 <link rel="canonical" href="https://gallery.deeeen.xyz/">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -20,66 +20,94 @@
 })();
 </script>
 <style>
-:root{--text:#2a2722;--text-rgb:42,39,34;--bg:#f5f1e9;--accent:#b0673a;--gap:10px;--pad:30px;color-scheme:light}
-[data-theme=dark]{--text:#d9d4ca;--text-rgb:217,212,202;--bg:#15161b;--accent:#d89a5c;color-scheme:dark}
-*{box-sizing:border-box}html,body{height:100%}html{font-family:Helvetica,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.6}body{margin:0;color:var(--text);background:var(--bg);overflow:hidden;transition:background-color .25s ease,color .25s ease}a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}
-.site-header{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:var(--pad) var(--pad) 0}
-.site-title{font-size:calc(15px * .6667);font-weight:400;margin:0;letter-spacing:.1em;text-transform:uppercase}
-.site-header-actions{display:flex;align-items:center;gap:14px}
-.home-btn{display:inline-flex;align-items:center;justify-content:center;width:1.75em;height:1.75em;padding:0;border:0;background:none;color:inherit;cursor:pointer}
-.home-btn svg{display:block;width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.25;stroke-linejoin:round;stroke-linecap:round}
-.home-btn:hover{color:var(--accent)}
-.theme-toggle{background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;font-size:calc(15px * .6667)}
-.theme-toggle-track{position:relative;width:1.75em;height:.875em;border:1px solid rgba(var(--text-rgb),.35);border-radius:999px}
-.theme-toggle-thumb{position:absolute;top:50%;left:.125em;width:.5em;height:.5em;border-radius:50%;background:rgba(var(--text-rgb),.5);transform:translateY(-50%);transition:left .2s ease}
-[data-theme=dark] .theme-toggle-thumb{left:calc(100% - .625em);background:rgba(var(--text-rgb),.9)}
-.stage{height:calc(100dvh - 4.6em);display:flex;flex-direction:column;gap:var(--gap);padding:18px var(--pad) var(--pad);min-height:0}
+/* Tokens: Deen's Plot design system */
+:root,[data-theme=light]{--paper:#fafaf7;--ink:#111111;--accent:#111111;--muted:#8a8a85;--line:rgba(0,0,0,.12);--stage:rgba(0,0,0,.03);--toggle-track:rgba(17,17,17,.35);--toggle-fill:rgba(17,17,17,0);--toggle-dot:rgba(17,17,17,.5);color-scheme:light}
+[data-theme=dark]{--paper:#141413;--ink:#eaeae5;--accent:#eaeae5;--muted:#8e8e88;--line:rgba(255,255,255,.14);--stage:rgba(255,255,255,.04);--toggle-track:rgba(234,234,229,.5);--toggle-fill:rgba(234,234,229,.15);--toggle-dot:rgba(234,234,229,.9);color-scheme:dark}
+:root{--font-sans:"Helvetica Neue",Helvetica,Arial,sans-serif;--gutter:1.5rem;--space-4:.25rem;--space-8:.5rem;--space-12:.75rem;--space-16:1rem;--space-24:1.5rem;--space-40:2.5rem;--space-48:3rem;--space-80:5rem;--gap:10px;
+  /* an exhibit needs more than the 38em text measure: one wide column */
+  --wide:min(1180px,calc(100% - 2 * var(--gutter)))}
+*{box-sizing:border-box}
+html,body{height:100%}
+html{font-family:var(--font-sans);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{margin:0;color:var(--ink);background:var(--paper);overflow:hidden;display:flex;flex-direction:column;height:100dvh}
+a{color:var(--accent);text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+.col{width:var(--wide);margin-left:auto;margin-right:auto}
+
+/* Header: name + blink dot, muted nav, theme toggle, hairline */
+.site-header{flex:none;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;align-items:center;justify-content:space-between;padding:clamp(1.5rem,6vh,4rem) 0 var(--space-16);border-bottom:1px solid var(--line)}
+.site-title{margin:0;font-size:15px;line-height:1.6;font-weight:500}
+.site-title a{color:var(--ink);display:inline-flex;align-items:center;gap:.45em}
+.blink{display:inline-block;width:.5em;height:.5em;border-radius:50%;background:currentColor;animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.12}}
+.site-nav{display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center}
+.site-nav a{color:var(--muted)}.site-nav a:hover{color:var(--ink)}
+.theme-toggle{position:relative;width:17.5px;height:8.75px;padding:0;border:1px solid var(--toggle-track);border-radius:999px;background:var(--toggle-fill);cursor:pointer}
+.theme-toggle::after{content:"";position:absolute;top:50%;left:1.25px;width:5px;height:5px;border-radius:50%;background:var(--toggle-dot);transform:translateY(-50%);transition:left .2s ease,background-color .2s ease}
+.theme-toggle:hover::after{background:var(--accent)}
+[data-theme=dark] .theme-toggle::after{left:calc(100% - 6.25px)}
+
+/* Intro: title, a muted line, the count on the right */
+.intro{flex:none;display:flex;align-items:baseline;justify-content:space-between;gap:1em;margin:var(--space-24) auto var(--space-16)}
+.intro h2{margin:0;font-size:25.6px;line-height:1.2;font-weight:500;letter-spacing:-.01em}
+.intro p{margin:var(--space-4) 0 0;font-size:13px;color:var(--muted)}
+.count{margin:0;font-size:11px;line-height:1.6;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Stage: three drifting reels, no frames */
+.stage{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:var(--gap)}
 .reel{flex:1 1 0;min-height:0;overflow:hidden;position:relative}
 .track{display:flex;align-items:stretch;gap:var(--gap);height:100%;width:max-content;will-change:transform;animation:drift var(--dur,90s) linear infinite;animation-direction:var(--dir,normal)}
 .reel:hover .track,.reel.is-paused .track{animation-play-state:paused}
-.card{height:100%;flex:0 0 auto;padding:0;border:0;margin:0;background:rgba(var(--text-rgb),.06);cursor:zoom-in;overflow:hidden;position:relative}
+.card{height:100%;flex:0 0 auto;padding:0;border:0;border-radius:0;margin:0;background:var(--stage);cursor:zoom-in;overflow:hidden;position:relative}
 .card img,.card video{display:block;height:100%;width:auto;max-width:none;opacity:0;transition:opacity .45s ease}
 .card img.on,.card video.on{opacity:1}
 @keyframes drift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.status{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(var(--text-rgb),.4);pointer-events:none}
-.lb{position:fixed;inset:0;background:rgba(21,22,27,.92);z-index:20;display:none;align-items:center;justify-content:center;padding:2em}
+.status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;font-size:13px;color:var(--muted);pointer-events:none}
+.status:empty{display:none}
+
+/* Footer: small muted line over a hairline */
+footer{flex:none;display:flex;flex-wrap:wrap;gap:1rem;align-items:baseline;margin-top:var(--space-16);padding:var(--space-12) 0 var(--space-24);border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer span{margin-right:auto}
+footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
+
+/* Lightbox: the work alone on paper, as large as the screen allows */
+.lb{position:fixed;inset:0;background:var(--paper);z-index:20;display:none;align-items:center;justify-content:center;padding:3.75rem var(--space-40) var(--space-80)}
 .lb.on{display:flex}
-.lb img,.lb video{max-width:min(94vw,1500px);max-height:90vh;object-fit:contain}
-.lb video{background:#000}
-.lb-meta{position:absolute;left:2em;bottom:1.4em;color:#f2f2f2;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-.lb-x,.lb-prev,.lb-next{position:absolute;background:none;border:0;color:#f2f2f2;cursor:pointer;font-family:Helvetica,"Helvetica Neue",Arial,sans-serif;font-size:28px;line-height:1;padding:8px}
-.lb-x{top:1em;right:1.2em}.lb-prev{left:.4em;top:50%;transform:translateY(-50%)}.lb-next{right:.4em;top:50%;transform:translateY(-50%)}
-@media (max-width:799px){:root{--pad:18px;--gap:7px}}
-@media (prefers-reduced-motion:reduce){.track{animation:none}.reel{overflow-x:auto}}
-.blink{display:inline-block;width:.5em;height:.5em;margin-left:.4em;vertical-align:.08em;border-radius:50%;background:currentColor;animation:blink 1.6s ease-in-out infinite}
-@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.15;transform:scale(.85)}}
-@media (prefers-reduced-motion:reduce){.blink{animation:none;opacity:1;transform:none}}
+.lb img,.lb video{display:block;width:100%;height:100%;object-fit:contain}
+.lb video{background:transparent}
+.lb-meta{position:absolute;left:var(--gutter);right:var(--gutter);bottom:var(--space-24);display:flex;justify-content:space-between;gap:1em;padding-top:var(--space-12);border-top:1px solid var(--line);color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.lb-meta a{color:var(--ink)}.lb-meta a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+.lb-x,.lb-prev,.lb-next{position:absolute;background:none;border:0;color:var(--muted);cursor:pointer;font-size:15px;padding:var(--space-8)}
+.lb-x:hover,.lb-prev:hover,.lb-next:hover{color:var(--ink)}
+.lb-x{top:var(--space-16);right:var(--gutter)}.lb-prev{left:var(--space-8);top:50%;transform:translateY(-50%)}.lb-next{right:var(--space-8);top:50%;transform:translateY(-50%)}
+
+@media (max-width:720px){:root{--gap:7px}.lb{padding:3.75rem 0 var(--space-80)}.lb-prev,.lb-next{display:none}}
+@media (max-width:480px){.site-header{flex-direction:column;align-items:flex-start;gap:var(--space-8)}.intro{margin-top:var(--space-16)}}
+@media (prefers-reduced-motion:reduce){.blink{animation:none}.track{animation:none}.reel{overflow-x:auto}.card img,.card video,.theme-toggle::after{transition:none}}
 </style>
 </head>
 <body>
-  <header class="site-header">
-    <h1 class="site-title"><a href="https://deeeen.xyz/">Deen’s Digital Plot <span class="blink" aria-hidden="true"></span></a></h1>
-    <div class="site-header-actions">
-      <a class="home-btn" href="https://deeeen.xyz/" aria-label="Home, deeeen.xyz" title="Home">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 8.1 L8 2.8 L13.8 8.1"/><path d="M4 7.4 V13.2 H12 V7.4"/></svg>
-      </a>
-      <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode"><span class="theme-toggle-track"><span class="theme-toggle-thumb"></span></span></button>
-    </div>
-  </header>
-  <main class="stage" id="stage" aria-label="Exhibit">
-    <div class="reel" data-dur="92s" data-dir="normal"></div>
-    <div class="reel" data-dur="118s" data-dir="reverse"></div>
-    <div class="reel" data-dur="104s" data-dir="normal"></div>
-  </main>
-  <p class="status" id="status">Looking…</p>
-  <div class="lb" id="lb" hidden>
-    <button class="lb-x" id="lbx" aria-label="Close">×</button>
-    <button class="lb-prev" id="lbp" aria-label="Previous">‹</button>
-    <img id="lbi" alt="">
-    <video id="lbv" controls playsinline preload="metadata" style="display:none"></video>
-    <button class="lb-next" id="lbn" aria-label="Next">›</button>
-    <div class="lb-meta" id="lbm"></div>
-  </div>
+<header class="site-header col">
+<h1 class="site-title"><a href="https://deeeen.xyz/">Deen’s Plot <span class="blink" aria-hidden="true"></span></a></h1>
+<nav class="site-nav"><a href="https://deeeen.xyz/">Home</a><button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode"></button></nav>
+</header>
+<section class="intro col"><div><h2>Exhibit</h2><p>Playing around with GenAI art tools.</p></div><p class="count" id="count"></p></section>
+<main class="stage col" id="stage" aria-label="Exhibit">
+<div class="reel" data-dur="92s" data-dir="normal"></div>
+<div class="reel" data-dur="118s" data-dir="reverse"></div>
+<div class="reel" data-dur="104s" data-dir="normal"></div>
+<p class="status" id="status">looking…</p>
+</main>
+<footer class="col"><span>From the Are.na channel Gallery - Exhibit</span><a href="https://www.are.na/deen/gallery-exhibit-yju3zyufzso" target="_blank" rel="noopener">are.na/deen/gallery-exhibit</a></footer>
+<div class="lb" id="lb" hidden>
+<button class="lb-x" id="lbx" aria-label="Close">close</button>
+<button class="lb-prev" id="lbp" aria-label="Previous">←</button>
+<img id="lbi" alt="">
+<video id="lbv" controls playsinline preload="metadata" style="display:none"></video>
+<button class="lb-next" id="lbn" aria-label="Next">→</button>
+<div class="lb-meta"><span id="lbm"></span><span id="lbc"></span></div>
+</div>
 <script>
 "use strict";
 (function () {
@@ -101,6 +129,8 @@ const lb = document.getElementById("lb");
 const lbi = document.getElementById("lbi");
 const lbv = document.getElementById("lbv");
 const lbm = document.getElementById("lbm");
+const lbc = document.getElementById("lbc");
+const countEl = document.getElementById("count");
 const items = [];
 let openAt = -1;
 function prettyTitle(t){
@@ -111,6 +141,7 @@ function prettyTitle(t){
 }
 function srcOf(block, size){
   const img = block.image || {};
+  if (size === "original") return img.src || (img.original && img.original.url) || (img.large && (img.large.src_2x || img.large.src)) || "";
   if (size === "large") return (img.large && img.large.src) || img.src || "";
   return (img.medium && img.medium.src) || (img.small && img.small.src) || img.src || "";
 }
@@ -166,7 +197,7 @@ function split(list, n){
 }
 async function loadAll(){
   let page = 1, more = true;
-  statusEl.textContent = "Gathering works…";
+  statusEl.textContent = "gathering works…";
   try {
     while (more) {
       const res = await fetch("https://api.are.na/v3/channels/" + SLUG + "/contents?page=" + page + "&per=" + PER);
@@ -182,6 +213,7 @@ async function loadAll(){
           title: prettyTitle(block.title),
           thumb: srcOf(block, "medium"),
           large: srcOf(block, "large"),
+          full: srcOf(block, "original"),
           w: (block.image && block.image.width) || 3,
           h: (block.image && block.image.height) || 4,
           video: video ? (block.attachment && block.attachment.url) : null
@@ -192,9 +224,10 @@ async function loadAll(){
     }
     const bags = split(items, reels.length);
     reels.forEach((reel, i) => fillReel(reel, bags[i].length ? bags[i] : items));
-    statusEl.textContent = "";
+    statusEl.textContent = items.length ? "" : "nothing on the walls yet.";
+    countEl.textContent = items.length + (items.length === 1 ? " work" : " works");
   } catch (err) {
-    statusEl.textContent = "Could not reach Are.na. Try again in a moment.";
+    statusEl.textContent = "couldn’t reach Are.na. try again in a bit.";
     console.error(err);
   }
 }
@@ -214,15 +247,27 @@ function open(i){
     lbv.removeAttribute("src");
     lbi.style.display = "block";
     lbi.src = it.large || it.thumb;
+    if (it.full && it.full !== lbi.src) {
+      const hi = new Image();
+      hi.onload = () => { if (openAt === i) lbi.src = it.full; };
+      hi.src = it.full;
+    }
     lbi.alt = it.title || "";
   }
-  lbm.innerHTML = (it.title ? it.title + " · " : "") + "<a href=\"https://www.are.na/block/" + it.id + "\" target=\"_blank\" rel=\"noopener\">on are.na</a>";
+  lbm.textContent = "";
+  if (it.title) lbm.append(it.title + " · ");
+  const a = document.createElement("a");
+  a.href = "https://www.are.na/block/" + it.id; a.target = "_blank"; a.rel = "noopener"; a.textContent = "on are.na";
+  lbm.appendChild(a);
+  lbc.textContent = String(i + 1).padStart(2, "0") + " / " + String(items.length).padStart(2, "0");
+  if (items[i + 1] && !items[i + 1].video) new Image().src = items[i + 1].large;
   lb.hidden = false; lb.classList.add("on"); document.body.style.overflow = "hidden";
 }
 function close(){
   lb.classList.remove("on"); lb.hidden = true;
   lbi.src = "";
   lbv.pause(); lbv.removeAttribute("src"); lbv.style.display = "none";
+  document.body.style.overflow = "";
   openAt = -1;
 }
 document.getElementById("lbx").addEventListener("click", close);
@@ -235,6 +280,13 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft") open(openAt - 1);
   if (e.key === "ArrowRight") open(openAt + 1);
 });
+let touchX = null;
+lb.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener("touchend", (e) => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX; touchX = null;
+  if (Math.abs(dx) > 50) open(openAt + (dx < 0 ? 1 : -1));
+}, { passive: true });
 loadAll();
 </script>
 </body>
